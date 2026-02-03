@@ -1,0 +1,32 @@
+---
+/**
+ * AI Chat Page
+ * Refactored using React components
+ */
+
+import EvervaultHead from '../components/EvervaultHead.astro';
+import OriginalHeader from '../components/OriginalHeader.astro';
+import ChatPage from '../components/chat/ChatPage';
+import '../styles/a2ui.css';
+import '../styles/chat.css';
+---
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A2UI - AI Chat</title>
+  
+  <!-- EdgeOne original resources (CSS only) -->
+  <EvervaultHead />
+</head>
+
+<body>
+  <!-- Original navigation bar -->
+  <OriginalHeader />
+
+  <!-- AI chat area - using React components -->
+  <ChatPage client:load />
+</body>
+</html>

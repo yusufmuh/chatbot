@@ -1,0 +1,1260 @@
+/**
+ * UI Component Styles - Unified with Chat UI style
+ * Glassmorphism effect + Purple theme + Dark background
+ */
+
+/* Surface container */
+.a2ui-surface {
+  width: 100%;
+  animation: surfaceFadeIn 0.3s ease;
+}
+
+@keyframes surfaceFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============= Basic Components ============= */
+
+/* Text */
+.a2ui-text {
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.6;
+  margin: 0;
+  font-family: inherit;
+}
+
+.a2ui-text.text-small {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.a2ui-text.text-medium {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.a2ui-text.text-large {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.a2ui-text.text-extraLarge {
+  font-size: 1.5rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.a2ui-text.text-h3 {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.a2ui-text.text-h4 {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.a2ui-text.text-h5 {
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* Image */
+.a2ui-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Image in Card should fill card width */
+.a2ui-card .a2ui-image {
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 12px;
+}
+
+/* Divider */
+.a2ui-divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 8px 0;
+}
+
+.a2ui-divider.divider-vertical {
+  width: 1px;
+  height: 100%;
+  border-top: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 0 8px;
+}
+
+/* ============= Layout Components (A2UI-aligned) ============= */
+/* Ref: A2UI renderers/lit row.ts, card.ts, column.ts; renderers/angular catalog */
+
+/* Row - same structure as A2UI: :host flex, inner section row with width 100%, min-height 100% */
+.a2ui-row {
+  display: flex;
+  flex: var(--weight, 1);
+  box-sizing: border-box;
+}
+
+.a2ui-row > * {
+  box-sizing: border-box;
+}
+
+/* A2UI Row section: flex row, width 100%, min-height 100%. Default alignment=stretch, distribution=start */
+.a2ui-row {
+  flex-direction: row;
+  width: 100%;
+  min-height: 100%;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: start;
+}
+
+/* alignment = cross axis (align-items). A2UI default stretch */
+.a2ui-row.align-start { align-items: start; }
+.a2ui-row.align-center { align-items: center; }
+.a2ui-row.align-end { align-items: end; }
+.a2ui-row.align-stretch { align-items: stretch; }
+
+/* distribution = main axis (justify-content). A2UI default start */
+.a2ui-row.distribute-start { justify-content: start; }
+.a2ui-row.distribute-center { justify-content: center; }
+.a2ui-row.distribute-end { justify-content: end; }
+.a2ui-row.distribute-spaceBetween { justify-content: space-between; }
+.a2ui-row.distribute-spaceAround { justify-content: space-around; }
+.a2ui-row.distribute-spaceEvenly { justify-content: space-evenly; }
+
+/* Cards in Row: equal width + stretch height (A2UI Card: flex var(--weight), min-height 0) */
+.a2ui-row > .a2ui-card {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  align-self: stretch;
+  /* Card as flex column so slotted content can use height 100%; button at bottom */
+  display: flex;
+  flex-direction: column;
+}
+
+/* A2UI Card section > * { height: 100%; width: 100% } - first child fills; we push button to bottom */
+.a2ui-row > .a2ui-card > .a2ui-button {
+  margin-top: auto;
+}
+
+/* Same-height images in row cards (visual alignment like A2UI samples) */
+.a2ui-row .a2ui-card .a2ui-image {
+  width: 100%;
+  height: 120px;
+  min-height: 120px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.a2ui-row > .a2ui-column {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.a2ui-row > .a2ui-button {
+  flex: 0 0 auto;
+  width: auto !important;
+}
+
+/* Column - A2UI: flex column, min-width 100%, height 100%; align-* / distribute-* */
+.a2ui-column {
+  display: flex;
+  flex: var(--weight, 1);
+  flex-direction: column;
+  min-width: 100%;
+  height: 100%;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.a2ui-column.align-start { align-items: start; }
+.a2ui-column.align-center { align-items: center; }
+.a2ui-column.align-end { align-items: end; }
+.a2ui-column.align-stretch { align-items: stretch; }
+
+.a2ui-column.distribute-start { justify-content: start; }
+.a2ui-column.distribute-center { justify-content: center; }
+.a2ui-column.distribute-end { justify-content: end; }
+.a2ui-column.distribute-spaceBetween { justify-content: space-between; }
+.a2ui-column.distribute-spaceAround { justify-content: space-around; }
+.a2ui-column.distribute-spaceEvenly { justify-content: space-evenly; }
+
+.a2ui-column > .a2ui-button {
+  align-self: flex-start;
+  width: auto !important;
+}
+
+/* List */
+.a2ui-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  /* Completely remove scroll functionality, let content expand naturally */
+}
+
+/* Card - A2UI: flex var(--weight), min-height 0, overflow auto */
+.a2ui-card {
+  flex: var(--weight, 1);
+  min-height: 0;
+  overflow: auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 16px;
+  transition: all 0.2s ease;
+}
+
+/* Text spacing in Card */
+.a2ui-card>.a2ui-text {
+  margin-bottom: 0;
+  /* Reset default margin, use gap instead */
+}
+
+/* Ensure proper spacing between title and description in Card */
+.a2ui-card>.a2ui-text.text-h3,
+.a2ui-card>.a2ui-text.text-h4,
+.a2ui-card>.a2ui-text.text-h5 {
+  margin-bottom: 4px;
+  /* Small gap after title */
+}
+
+.a2ui-card>.a2ui-text.text-medium {
+  margin-top: 0;
+  color: rgba(255, 255, 255, 0.7);
+  /* Lighter color for body text */
+  line-height: 1.6;
+}
+
+.a2ui-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.a2ui-card.elevation-0 {
+  box-shadow: none;
+}
+
+.a2ui-card.elevation-1 {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.a2ui-card.elevation-2 {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.a2ui-card.elevation-3 {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.a2ui-card.elevation-4 {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+}
+
+/* ============= Interactive Components ============= */
+
+/* Button */
+.a2ui-button {
+  display: inline-block;
+  /* Allow button to have auto width */
+  padding: 8px 16px;
+  border-radius: 14px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  width: auto;
+  /* Auto width, not full width */
+  min-width: auto;
+  /* No minimum width constraint */
+  /* Default background - dark theme */
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  align-self: flex-start;
+  /* Don't stretch in Column */
+}
+
+/* Button in Card should not stretch */
+.a2ui-card>.a2ui-button {
+  align-self: flex-start;
+  width: auto !important;
+  max-width: 100%;
+}
+
+/* Button hover state */
+.a2ui-button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.a2ui-button:active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.a2ui-button.button-primary {
+  background: linear-gradient(135deg, #6633ee 0%, #8b5cf6 100%);
+  color: white;
+  border: 1px solid rgba(102, 51, 238, 0.3);
+  box-shadow: 0 2px 8px rgba(102, 51, 238, 0.2);
+}
+
+.a2ui-button.button-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 51, 238, 0.3);
+  border-color: rgba(102, 51, 238, 0.5);
+}
+
+.a2ui-button.button-primary:active {
+  transform: translateY(0);
+}
+
+.a2ui-button.button-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.a2ui-button.button-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.a2ui-button.button-outlined {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+}
+
+.a2ui-button.button-outlined:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* TextField */
+.a2ui-textfield-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.a2ui-textfield-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 2px;
+}
+
+.a2ui-textfield-input {
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 0.9375rem;
+  outline: none;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 40px;
+  line-height: 1.5;
+}
+
+.a2ui-textfield-input:focus {
+  border-color: rgba(102, 51, 238, 0.5);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 0 3px rgba(102, 51, 238, 0.08);
+}
+
+.a2ui-textfield-input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+textarea.a2ui-textfield-input {
+  min-height: 80px;
+  max-height: 200px;
+}
+
+/* TextField layout optimization in Row */
+.a2ui-row .a2ui-textfield-container {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  /* Allow shrinking */
+  width: auto !important;
+  /* Override default width: 100% */
+}
+
+/* Ensure proper spacing between TextFields in Row */
+.a2ui-row .a2ui-textfield-container+.a2ui-textfield-container {
+  margin-left: 16px;
+}
+
+/* Spacing between Rows in forms */
+.a2ui-card .a2ui-row+.a2ui-row {
+  margin-top: 20px;
+}
+
+/* Spacing between Rows and other elements in forms */
+.a2ui-card .a2ui-row+.a2ui-textfield-container,
+.a2ui-card .a2ui-row+.a2ui-checkbox-container {
+  margin-top: 20px;
+}
+
+/* CheckBox */
+.a2ui-checkbox-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  padding: 4px 0;
+}
+
+.a2ui-checkbox-input {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #6633ee;
+  border-radius: 4px;
+}
+
+.a2ui-checkbox-label {
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.5;
+}
+
+.a2ui-checkbox-container:hover .a2ui-checkbox-label {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* Slider */
+.a2ui-slider-container {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 4px 0;
+}
+
+.a2ui-slider-input {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.a2ui-slider-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6633ee 0%, #8b5cf6 100%);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(102, 51, 238, 0.3);
+  transition: all 0.2s ease;
+}
+
+.a2ui-slider-input::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 2px 10px rgba(102, 51, 238, 0.5);
+}
+
+.a2ui-slider-input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6633ee 0%, #8b5cf6 100%);
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 6px rgba(102, 51, 238, 0.3);
+  transition: all 0.2s ease;
+}
+
+.a2ui-slider-input::-moz-range-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 2px 10px rgba(102, 51, 238, 0.5);
+}
+
+.a2ui-slider-value {
+  min-width: 36px;
+  text-align: right;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============= Additional Components ============= */
+
+/* Chart */
+.a2ui-chart-container {
+  width: 100%;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.a2ui-chart {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Progress */
+.a2ui-progress-container {
+  width: 100%;
+  margin: 8px 0;
+}
+
+.a2ui-progress-label {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.a2ui-progress-track {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.a2ui-progress-bar {
+  height: 100%;
+  background: linear-gradient(135deg, #6633ee 0%, #8b5cf6 100%);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.a2ui-progress-text {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 4px;
+  text-align: right;
+}
+
+/* Badge */
+.a2ui-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 12px;
+  text-align: center;
+  line-height: 1;
+}
+
+.a2ui-badge.badge-default {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.a2ui-badge.badge-primary {
+  background: linear-gradient(135deg, #6633ee 0%, #8b5cf6 100%);
+  color: white;
+}
+
+.a2ui-badge.badge-success {
+  background: #4ade80;
+  color: #065f46;
+}
+
+.a2ui-badge.badge-warning {
+  background: #fbbf24;
+  color: #92400e;
+}
+
+.a2ui-badge.badge-error {
+  background: #f87171;
+  color: #7f1d1d;
+}
+
+/* Statistic */
+.a2ui-statistic {
+  text-align: center;
+  padding: 16px;
+}
+
+.a2ui-statistic-title {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 8px;
+}
+
+.a2ui-statistic-value {
+  font-size: 2rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.95);
+  line-height: 1.2;
+}
+
+.a2ui-statistic-prefix,
+.a2ui-statistic-suffix {
+  font-size: 1.25rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.a2ui-statistic-description {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 8px;
+}
+
+/* Video */
+.a2ui-video-container {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.5);
+  position: relative;
+  padding-bottom: 56.25%;
+  /* 16:9 aspect ratio */
+  height: 0;
+}
+
+.a2ui-video-container.a2ui-video-youtube {
+  padding-bottom: 56.25%;
+  /* 16:9 aspect ratio for YouTube */
+}
+
+.a2ui-video-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.a2ui-video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.a2ui-video-error {
+  padding: 20px;
+  text-align: center;
+  color: rgba(255, 68, 68, 0.8);
+  background: rgba(255, 68, 68, 0.1);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 68, 68, 0.3);
+}
+
+/* Audio */
+.a2ui-audio-container {
+  width: 100%;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.a2ui-audio {
+  width: 100%;
+}
+
+/* Gallery */
+.a2ui-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  padding: 16px;
+}
+
+.a2ui-gallery-item {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.a2ui-gallery-item:hover {
+  transform: scale(1.05);
+}
+
+.a2ui-gallery-image {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+}
+
+.a2ui-gallery-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* Calendar */
+.a2ui-calendar {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 16px;
+  max-width: 350px;
+}
+
+.a2ui-calendar-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.a2ui-calendar-header h3 {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.125rem;
+}
+
+.a2ui-calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.a2ui-calendar-weekday {
+  text-align: center;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 8px 4px;
+  font-weight: 500;
+}
+
+.a2ui-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.a2ui-calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.a2ui-calendar-day:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.a2ui-calendar-day.today {
+  background: rgba(102, 51, 238, 0.3);
+  color: #6633ee;
+  font-weight: 600;
+}
+
+.a2ui-calendar-day.selected {
+  background: linear-gradient(135deg, #6633ee 0%, #8b5cf6 100%);
+  color: white;
+}
+
+.a2ui-calendar-day.empty {
+  cursor: default;
+}
+
+/* Timeline */
+.a2ui-timeline {
+  position: relative;
+  padding-left: 24px;
+}
+
+.a2ui-timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.a2ui-timeline-item {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.a2ui-timeline-dot {
+  position: absolute;
+  left: -20px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #6633ee;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.a2ui-timeline-content {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.a2ui-timeline-time {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 4px;
+}
+
+.a2ui-timeline-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 4px;
+}
+
+.a2ui-timeline-description {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.5;
+}
+
+/* Tree */
+.a2ui-tree {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.a2ui-tree-node {
+  margin: 4px 0;
+}
+
+.a2ui-tree-content {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.a2ui-tree-content:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.a2ui-tree-toggle {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-right: 8px;
+  cursor: pointer;
+}
+
+.a2ui-tree-label {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.a2ui-tree-children {
+  margin-left: 16px;
+}
+
+/* Carousel */
+.a2ui-carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.a2ui-carousel-track {
+  display: flex;
+  transition: transform 0.3s ease;
+}
+
+.a2ui-carousel-slide {
+  min-width: 100%;
+  position: relative;
+}
+
+.a2ui-carousel-slide img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+}
+
+.a2ui-carousel-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  padding: 24px 20px 20px;
+  color: white;
+}
+
+.a2ui-carousel-content h3 {
+  margin: 0 0 8px 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.a2ui-carousel-content p {
+  margin: 0;
+  font-size: 0.875rem;
+  opacity: 0.9;
+}
+
+.a2ui-carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.5);
+  border: none;
+  color: white;
+  font-size: 24px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  z-index: 2;
+}
+
+.a2ui-carousel-btn:hover {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.a2ui-carousel-prev {
+  left: 16px;
+}
+
+.a2ui-carousel-next {
+  right: 16px;
+}
+
+.a2ui-carousel-indicators {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+}
+
+.a2ui-carousel-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.a2ui-carousel-indicator.active {
+  background: white;
+}
+
+/* Table */
+.a2ui-table-container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.a2ui-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.a2ui-table-header {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.a2ui-table-row {
+  transition: background-color 0.2s ease;
+}
+
+.a2ui-table-row:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.a2ui-table-cell {
+  padding: 12px 16px;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.8);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.a2ui-table-row:last-child .a2ui-table-cell {
+  border-bottom: none;
+}
+
+/* ChoicePicker */
+.a2ui-choicepicker-container {
+  width: 100%;
+}
+
+.a2ui-choicepicker-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 12px;
+}
+
+.a2ui-choicepicker-option {
+  margin-bottom: 10px;
+}
+
+.a2ui-choicepicker-option-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  padding: 4px 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.9375rem;
+}
+
+.a2ui-choicepicker-option-label input[type="checkbox"],
+.a2ui-choicepicker-option-label input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #6633ee;
+}
+
+.a2ui-choicepicker-option-label:hover {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* DateTimeInput */
+.a2ui-datetime-container {
+  width: 100%;
+}
+
+.a2ui-datetime-input {
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 0.9375rem;
+  outline: none;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  width: 100%;
+}
+
+.a2ui-datetime-input:focus {
+  border-color: rgba(102, 51, 238, 0.5);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 0 3px rgba(102, 51, 238, 0.08);
+}
+
+/* Audio description */
+.a2ui-audio-description {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 8px;
+}
+
+/* Chart */
+.a2ui-chart-container {
+  width: 100%;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  min-height: 300px;
+}
+
+.a2ui-chart-canvas {
+  max-width: 100%;
+  height: auto !important;
+}
+
+.a2ui-chart-loading {
+  padding: 40px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.875rem;
+}
+
+.a2ui-chart-error {
+  padding: 20px;
+  text-align: center;
+  color: rgba(255, 68, 68, 0.8);
+  font-size: 0.875rem;
+  background: rgba(255, 68, 68, 0.1);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 68, 68, 0.3);
+}
+
+
+
+/* ============= Message Container Styles ============= */
+
+.a2ui-message-content {
+  /* Remove padding to align content with avatar at top */
+  padding: 0 !important;
+}
+
+/* Ensure UI components display correctly within message container */
+.a2ui-message-content .a2ui-surface {
+  margin: 0;
+  width: 100%;
+}
+
+/* Ensure Column and Row components utilize full width */
+.a2ui-message-content .a2ui-column,
+.a2ui-message-content .a2ui-row {
+  width: 100%;
+}
+
+/* ============= Responsive Design ============= */
+
+@media (max-width: 768px) {
+  .a2ui-card {
+    padding: 12px;
+    border-radius: 10px;
+  }
+
+  .a2ui-button {
+    padding: 8px 16px;
+    font-size: 0.875rem;
+  }
+
+  .a2ui-text.text-extraLarge {
+    font-size: 1.25rem;
+  }
+
+  .a2ui-text.text-large {
+    font-size: 1.0625rem;
+  }
+
+  .a2ui-row,
+  .a2ui-column {
+    gap: 12px;
+  }
+
+  /* Tablet: 2 cards per row */
+  .a2ui-row>.a2ui-card {
+    flex: 1 1 calc(50% - 8px);
+    min-width: calc(50% - 8px);
+  }
+
+  .a2ui-list {
+    gap: 10px;
+  }
+
+  .a2ui-textfield-input {
+    padding: 9px 12px;
+    font-size: 0.875rem;
+  }
+
+  /* Mobile form layout: TextFields in Row arranged vertically */
+  .a2ui-row .a2ui-textfield-container {
+    flex: 1 1 100%;
+    margin-left: 0 !important;
+  }
+
+  .a2ui-row .a2ui-textfield-container+.a2ui-textfield-container {
+    margin-top: 16px;
+  }
+
+  /* Mobile: Form Rows changed to vertical layout */
+  .a2ui-card .a2ui-row {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .a2ui-card {
+    padding: 10px;
+  }
+
+  .a2ui-row,
+  .a2ui-column {
+    gap: 10px;
+  }
+
+  .a2ui-button {
+    padding: 7px 14px;
+    font-size: 0.8125rem;
+  }
+
+  /* Small screens: single column display */
+  .a2ui-row>.a2ui-card {
+    flex: 1 1 100%;
+    min-width: 100%;
+  }
+}

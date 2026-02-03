@@ -1,0 +1,501 @@
+/* Chat Page Styles - Complete styles extracted from chat.astro */
+
+/* Basic style reset and global styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Force override global svg vertical-align: middle */
+.message-avatar svg {
+  vertical-align: top !important;
+}
+
+/* Ensure first child element in a2ui-message-content has no margin-top */
+.a2ui-message-content > *:first-child {
+  margin-top: 0 !important;
+}
+
+/* Fix top alignment issue for text components - eliminate top gap from line-height */
+.a2ui-message-content .a2ui-text {
+  /* Reset line-height to 1, eliminate vertical gaps */
+  line-height: 1 !important;
+  /* Ensure no extra margin and padding */
+  margin: 0 !important;
+  padding: 0 !important;
+  /* Use flex layout to ensure content sticks to top */
+  display: flex !important;
+  align-items: flex-start !important;
+}
+
+/* Keep line-height: 1 for different text sizes */
+.a2ui-message-content .a2ui-text.text-extraLarge {
+  line-height: 1 !important;
+}
+
+.a2ui-message-content .a2ui-text.text-large {
+  line-height: 1 !important;
+}
+
+.a2ui-message-content .a2ui-text.text-medium {
+  line-height: 1 !important;
+}
+
+.a2ui-message-content .a2ui-text.text-small {
+  line-height: 1 !important;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: #0a0a0a;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* Hide Next.js dynamically rendered content */
+#__next {
+  display: none !important;
+}
+
+/* Hide unnecessary elements */
+[class*="styles-module__uOGawG__wrapper"],
+[class*="styles-module__Rkd4lW__banner"],
+[class*="styles-module__1H6L9a__navigation"],
+footer[class*="Footer-module"] {
+  display: none !important;
+}
+
+/* Main chat area styles */
+.chat-section {
+  position: fixed; /* Fix entire area */
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden; /* Don't scroll here */
+  /* Page load animation */
+  animation: pageLoadFadeIn 0.5s ease-out;
+}
+
+@keyframes pageLoadFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.chat-background {
+  position: fixed; /* Fix card background */
+  top: 80px; /* Below navigation bar + gap */
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem;
+  pointer-events: none; /* Let clicks pass through to lower layer */
+  z-index: 1; /* Bottom layer */
+  
+  /* Rounded gradient background card - maintain original style */
+  border-radius: 56px 56px 0 0; /* Only top corners rounded, more rounded */
+  background: radial-gradient(140% 107.13% at 50% 90%, transparent 37.41%, #6633ee 69.27%, #ffffff 100%);
+  /* Card appearance animation */
+  animation: cardSlideUp 0.6s ease-out;
+}
+
+@keyframes cardSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chat-container {
+  position: fixed; /* Fixed positioning */
+  top: 80px; /* Align with card background top */
+  left: 0;
+  right: 0;
+  bottom: 120px; /* Leave space for input field, don't extend to bottom */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto; /* Scrollable */
+  overflow-x: hidden;
+  z-index: 50; /* Above background, below input field */
+  /* Content delayed fade-in */
+  animation: contentFadeIn 0.5s ease-out 0.3s both;
+  /* Bottom gradient mask - smooth fade-out effect */
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black calc(100% - 60px), transparent 100%);
+  mask-image: linear-gradient(to bottom, black 0%, black calc(100% - 60px), transparent 100%);
+}
+
+@keyframes contentFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chat-messages {
+  width: 100%;
+  max-width: 1000px; /* Content area width */
+  padding: 2rem 1rem;
+  padding-bottom: 2rem; /* Restore normal bottom padding */
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Custom scrollbar - applied to chat container */
+.chat-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chat-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-container::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+}
+
+.chat-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.welcome-message {
+  text-align: center;
+  padding: 3rem 2rem;
+  opacity: 0.8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 300px);
+}
+
+.welcome-message h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.welcome-message p {
+  font-size: 1.125rem;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.message {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  gap: 0.75rem;
+  align-items: flex-start !important; /* Top alignment, consistent with official implementation */
+  width: auto !important;
+  animation: messageSlideIn 0.3s ease;
+}
+
+@keyframes messageSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.message-avatar {
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  height: 36px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent;
+  border: none;
+  margin: 0 !important;
+  padding: 0 !important;
+  align-self: flex-start !important;
+  /* Remove internal spacing in avatar container */
+  line-height: 0 !important;
+  font-size: 0 !important;
+  overflow: hidden; /* Ensure content doesn't overflow */
+}
+
+.message-avatar svg,
+.chat-messages .message .message-avatar svg {
+  width: 24px !important;
+  height: 24px !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex: 0 0 auto !important;
+  vertical-align: top !important;
+  /* Remove internal spacing in SVG */
+  line-height: 0 !important;
+  font-size: 0 !important;
+}
+
+.user-message {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  justify-content: flex-start;
+  margin-right: auto;
+  width: auto !important;
+  max-width: 70% !important;
+}
+
+.user-message .message-avatar {
+  color: white;
+}
+
+.ai-message {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  justify-content: flex-start;
+  margin-right: auto;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.ai-message .message-avatar {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.user-message .message-content,
+.ai-message .message-content {
+  /* Remove background styles, let card handle it */
+  background: transparent;
+  border: none;
+  padding: 0;
+  /* Ensure content aligns from top, not affected by parent */
+  align-self: flex-start;
+}
+
+/* User message card styles */
+.user-message .a2ui-card {
+  background: rgba(102, 51, 238, 0.12) !important;
+  border: 1px solid rgba(102, 51, 238, 0.2) !important;
+  box-shadow: 0 2px 12px rgba(102, 51, 238, 0.08) !important;
+}
+
+/* AI message card styles */
+.ai-message .a2ui-card {
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+.chat-input-wrapper {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 2rem); /* Page side spacing */
+  max-width: calc(1000px - 2rem); /* chat-messages width - left/right padding (1rem * 2) */
+  padding-left: 36px; /* Only keep avatar width */
+  padding-right: 0;
+  box-sizing: border-box;
+  z-index: 100;
+}
+
+.chat-input-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem 0.5rem 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+}
+
+.chat-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  resize: none;
+  font-family: inherit;
+  height: 24px;
+  min-height: 24px;
+  max-height: 24px;
+  overflow: hidden;
+}
+
+.chat-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.send-button {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6633ee 0%, #8b5cf6 100%);
+  border: none;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.send-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(102, 51, 238, 0.4);
+}
+
+.send-button:active {
+  transform: scale(0.95);
+}
+
+.send-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .chat-section {
+    padding-bottom: 0.75rem;
+    padding-top: 30px; /* 移动端减小顶部间隙 */
+  }
+
+  .chat-background {
+    width: calc(100% - 0.5rem);
+    height: calc(85vh - 30px); /* 减去顶部间隙 */
+    margin: 0 0.25rem;
+    padding: 1rem;
+    border-radius: 36px;
+  }
+
+  .chat-container {
+    gap: 1rem;
+    bottom: 100px; /* Leave space for input field on mobile */
+  }
+
+  .chat-messages {
+    padding-bottom: 1.5rem; /* Normal bottom padding on mobile */
+  }
+
+  .welcome-message {
+    padding: 2rem 1rem;
+  }
+
+  .welcome-message h2 {
+    font-size: 1.5rem;
+  }
+
+  .welcome-message p {
+    font-size: 1rem;
+  }
+
+  .user-message,
+  .ai-message {
+    max-width: 90%;
+  }
+}
+
+@media (max-width: 480px) {
+  .chat-section {
+    padding-top: 25px; /* 小屏幕更小的顶部间隙 */
+  }
+
+  .chat-background {
+    height: calc(80vh - 25px); /* 减去顶部间隙 */
+    border-radius: 28px;
+  }
+
+  .chat-container {
+    bottom: 90px; /* Leave space for input field on small screens */
+  }
+
+  .chat-messages {
+    padding-bottom: 1rem; /* Normal bottom padding on small screens */
+  }
+
+  .chat-input-container {
+    padding: 0.75rem;
+  }
+}
+
+/* Loading animation styles */
+@keyframes loadingDot {
+  0%, 80%, 100% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+.loading-dots {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.loading-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.8);
+  animation: loadingDot 1.4s ease-in-out infinite both;
+}
+
+.loading-dot:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.loading-dot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.loading-dot:nth-child(3) {
+  animation-delay: 0.32s;
+}
